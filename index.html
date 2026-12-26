@@ -1,0 +1,92 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Opportunity Hunter AI · Field desk</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f5ef;color:#102d29;font:15px/1.5 system-ui,sans-serif}header,main{max-width:1170px;margin:auto;padding:22px 4%}header,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{font-weight:740}small,label,.meta{font:600 11px/1.6 monospace;letter-spacing:1px;text-transform:uppercase;color:#486962}button,input,textarea,select{font:inherit;border-radius:9px;border:1px solid #c6d2ca;background:white;color:inherit;padding:10px}button,select{cursor:pointer}button:hover,a:hover{box-shadow:0 0 0 2px #6acaac}button:disabled{opacity:.55;cursor:wait}.dark{background:#103f36;color:white;border:0}.hero{background:#0b3932;color:#f4f9ee;padding:30px;border-radius:20px;position:relative;overflow:hidden}.hero small{color:#acdfca}h1,h2,p{margin:6px 0 14px}h1{font-size:clamp(28px,4vw,46px);letter-spacing:-1.7px;line-height:1.15;max-width:75%}.hero p{max-width:75%;color:#d2e9de}.radar{position:absolute;right:-36px;top:-16px;width:250px;height:250px;border-radius:50%;background:repeating-radial-gradient(transparent 0 25px,#8befba40 26px 27px),conic-gradient(from 220deg,transparent 62%,#a7eb8355 80%,transparent 80%)}.radar:after{content:"";position:absolute;inset:80px auto auto 70px;width:9px;height:9px;background:#cffb74;border-radius:50%;box-shadow:65px 51px #cffb74,12px 108px #cffb74}.lime{background:#d2ff83;border:0;font-weight:700;color:#163923}.tools{margin:20px 0}.grid{display:grid;grid-template-columns:44% 1fr;gap:18px;align-items:start}article,.card,details{border:1px solid #d8ded6;border-radius:14px;background:#fff;padding:19px;min-width:0}.card{width:100%;text-align:left;margin-bottom:9px;display:block}.chosen{border-color:#168367;background:#ebf6ee}.pill{font:bold 11px monospace;border-radius:6px;background:#fff0ce;color:#704411;padding:5px 8px}.Skip{background:#ffe3de;color:#903a2e}.Plan{background:#c9f5d8;color:#145932}.card b{display:block;font-size:17px;margin:11px 0;overflow-wrap:anywhere}h2{line-height:1.25;overflow-wrap:anywhere}.why{background:#f3f5ee;padding:13px;border-radius:9px;margin:14px 0}a{color:#07675b}textarea{width:100%;min-height:94px}details{margin:15px 0}summary{cursor:pointer;font-weight:650}input{max-width:100%}#notice{margin:12px 0;font-size:13px}pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:215px;overflow:auto;font:14px/1.5 system-ui}.row>label{display:grid;flex:1}.row input{width:100%;min-width:80px}footer{padding:20px 0;color:#50655d;font-size:13px}@media(max-width:720px){.grid{grid-template-columns:1fr}.radar{opacity:.24;right:-145px}.hero{padding:22px}.hero p,h1{max-width:100%}.card{padding:12px}header small{display:none}.grid section{max-height:310px;overflow:auto}}
+</style>
+<header><span>◉ &nbsp; Opportunity Hunter AI</span><small>Kayali AI Studio &nbsp; / &nbsp; 01</small><button id=scan class=dark>Scan GitHub ↗</button></header>
+<main><div class=hero><div class=radar></div><small id=source>Field desk</small><h1 id=head></h1><p id=brief></p><button class=lime id=plan>Build my shortlist ↓</button></div>
+<div id=notice role=status>Offline examples · Contest rules checked 26 Dec 2026. Paid briefs are fictional.</div>
+<details open><summary>My constraints</summary><div class=row><label>Skills<input id=skills value="Arabic, design, research, Python, HTML5, agent"></label><label>Time available · hours<input type=number id=hours min=0 max=72 value=4></label><label>Max commission %<input type=number min=0 max=100 value=10 id=cap></label></div><small>Riyadh · No upfront costs · Drafts only</small></details>
+<details id=add><summary>+ Check a brief in English or Arabic</summary><form id=entry><textarea required dir=auto id=raw maxlength=5000 placeholder="Paste a public brief. Remove personal data."></textarea><div class=row><label>Hours needed<input id=eff type=number min=0.1 max=300 step=0.1 required></label><label>Commission % if known<input type=number min=0 max=100 id=fee></label><button class=dark>Check brief</button></div></form></details>
+<div class="row tools"><strong id=count></strong><input id=search type=search aria-label="Search results" placeholder="Find a skill or phrase"><select id=filter aria-label="Filter opportunities"><option>All decisions</option><option>Plan</option><option>Review</option><option>Skip</option></select><button id=reset>Reset demo</button></div>
+<div class=grid><section id=list></section><article id=detail></article></div>
+<footer>Private by design. Pasted text and preference learning stay in this tab. Only the Scan button requests public issues. No applications, payments or account changes.</footer></main>
+<script>
+const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const samples=[
+{title:'Arabic onboarding guide',body:'Arabic design and research. Deliver a two-page PDF and editable file. Fixed $60, remote worldwide. No upfront fee.',fee:10,h:2},
+{title:'Research a $900 design contract',body:'Pay a refundable deposit of $15 to unlock the brief. Research retail brands.',fee:5,h:3},
+{title:'Slapjam #4',body:'HTML5 mobile game. Build only during the 48-hour jam. First prize $150. Disclose AI use. Cash award depends on judging.',kind:'contest',url:'https://itch.io/jam/slapjam-ai-4',start:'2026-12-29T15:00Z',end:'2026-12-31T15:00Z',h:4},
+{title:'Fly.io Hack-mas',body:'Build a personal agent on a Sprite with a connector. One entry. Share code and a public demo. Top prize $2500. Check available compute before deploying.',kind:'contest',url:'https://fly.io/hackmas/',end:'2027-01-02T08:00Z',h:4},
+{title:'Python report exporter',body:'Python CSV to PDF. $85 fixed. Include sample input and a test for missing fields.',fee:8,h:4},
+{title:'Remote user study',body:'US residents only. $100 research session.',fee:0,h:1}];
+let rows=[...samples],votes=new Map(),focusRow,live=false;
+const words=s=>[...new Set(s.toLowerCase().match(/[\p{L}]{3,}/gu)||[])];
+// Smoothed Bernoulli naive Bayes with explicit thumbs as training data.
+const memo=new WeakMap();function tokensFor(a){if(!memo.has(a))memo.set(a,words(a.body).slice(0,180));return memo.get(a)}
+function affinity(r){
+ const examples=[...votes],vocab=new Set(examples.flatMap(([a])=>tokensFor(a))),tokens=new Set(words(r.body));
+ const log=k=>{let subset=examples.filter(x=>x[1]===k),n=subset.length,z=Math.log(n+1);
+ for(const w of vocab){let p=(1+subset.filter(([a])=>tokensFor(a).includes(w)).length)/(2+n);z+=Math.log(tokens.has(w)?p:1-p)}return z};
+ return 1/(1+Math.exp(log(false)-log(true)))}
+function assess(r,now=Date.now()){
+ let s=(r.kind==='paste'?r.body:r.title+' '+r.body).toLowerCase().replace(/no (upfront fee|deposit|subscription required)|بدون رسوم مسبقة/g,''),stop=[],ask=[],hit=$('skills').value.toLowerCase().split(/[,،]/).map(x=>x.trim()).filter(x=>x&&s.includes(x));
+ if(/deposit|upfront fee|subscription required|pay to (start|apply)|شراء اشتراك|رسوم مسبقة|إيداع|تأمين مسترد/.test(s))stop.push('Possible upfront cost');
+ if(/us (residents|citizens) only|uk only|للسعوديين فقط/.test(s))stop.push('Location or nationality restriction');
+ if(/send (your )?(otp|password)|gift cards|crypto transfer|رسوم تفعيل/.test(s))stop.push('Unsafe payment or credential request');
+ if(r.end&&now>=Date.parse(r.end))stop.push('Closed');
+ if(r.start&&now<Date.parse(r.start))ask.push('Wait until 29 Dec, 18:00 Riyadh');
+ if(r.fee!=null&&r.fee>Number($('cap').value))stop.push('Above commission limit');
+ if(r.h>Number($('hours').value))ask.push('Needs more time');
+ if(r.kind==='paste'&&/per hour|\/hr|في الساعة|reward pool|prize|جائزة/.test(s))ask.push('Not a fixed-price brief');
+ if(!hit.length)ask.push('No matching skill');
+ const prize=r.kind==='contest',amt=s.match(/\$\s*([\d,]+(?:\.\d+)?)/),gross=amt?Number(amt[1].replaceAll(',','')):0;
+ if(r.kind==='lead'){
+  if(/\$0(?![0-9.])|no cash reward|unpaid task|not a real bounty/.test(s))stop.push('No cash reward indicated');
+  if(/bounty proposal|pending approval|proposed bounty|propuesta bounty|propos(ed|al) only/.test(s))ask.push('Proposed only · check maintainer approval');
+  if(/\busdc\b|\busdt\b|crypto wallet/.test(s))ask.push('Check payout method');
+  if(/bounty-board|bounty-plaza|bounty-bot/.test(r.url))ask.push('Reposted listing · confirm original issue');
+ }
+ if(r.kind==='lead'||r.kind==='paste')ask.push('Verify payer, scope, eligibility and deadline');
+ if(!prize&&(!gross||r.fee==null||!r.h))ask.push('Unconfirmed pay, time or commission');
+ if(prize)ask.push('Competitive prize, no guaranteed pay');
+ let net=((!r.kind||r.kind==="paste"&&!ask.includes("Not a fixed-price brief")&&!stop.length&&s.split("$").length===2)&&gross&&r.fee!=null)?gross*(1-r.fee/100):null,rate=net&&r.h?net/r.h:0;
+ let moneyHint=r.kind==='lead'?s.match(/(?:\$\s*[0-9][0-9,]*(?:\.\d+)?|[0-9]+(?:\.\d+)?\s+usd\b)/i)?.[0]:null;
+ let state=stop.length?'Skip':ask.length?'Review':'Plan',score=(moneyHint?10:0)-ask.length*5+hit.length*6+Math.min(rate,50)+affinity(r)*24;
+ return {r,moneyHint,state,why:[...stop,...ask],hit,net,rate,score,prize,stop}}
+const money=x=>'$'+x.toFixed(2),tag=x=>'<span class="pill '+x.state+'">'+x.state+'</span>',pay=x=>x.net!==null?(x.r.kind==='paste'?'Estimate ':'')+money(x.net)+' net · '+money(x.rate)+'/h':x.prize?'Prize only':x.moneyHint?'Mentions '+esc(x.moneyHint.toUpperCase())+' · unverified':'Unverified';
+function render(){
+ let all=rows.map(r=>assess(r)).sort((a,b)=>a.state.localeCompare(b.state)||b.score-a.score),plans=all.filter(x=>x.state==='Plan'),skips=all.filter(x=>x.state==='Skip');
+ $('source').textContent=(live?'Public leads':'Local desk')+' / '+rows.length+' checked / '+votes.size+' preferences';
+ $('head').textContent=plans.length?'Start with '+plans[0].r.title+'.':'Review the evidence first.';
+ $('brief').textContent=plans.length+' ready to plan · '+(all.length-plans.length-skips.length)+' require review · '+skips.length+' excluded. '+(plans[0]?'Top example: '+pay(plans[0])+' before tax.':'No verified fixed income.');
+ let visible=all.filter(x=>(x.r.title+' '+x.r.body).toLowerCase().includes($('search').value.toLowerCase())).filter(x=>$('filter').selectedIndex===0||x.state===$('filter').value);
+ $('count').textContent=visible.length+' opportunities';
+ $('list').replaceChildren();$('detail').textContent='No matching opportunities.';
+ let selected=visible.find(x=>x.r===focusRow)||visible[0];
+ for(let x of visible){
+ const b=document.createElement('button');b.className='card'+(x===selected?' chosen':'');
+ b.innerHTML='<div class=row>'+tag(x)+'<small>'+esc(x.r.kind||'example')+'</small></div><b dir=auto>'+esc(x.r.title)+'</b>'+pay(x);
+ b.onclick=()=>{focusRow=x.r;render()};$('list').append(b)}
+ if(!selected){$('detail').textContent='No matches. Clear your search or try another decision.';return}
+ const x=selected,r=x.r,skills=x.hit.join(', '),link=r.url&&/^https:\/\/(github.com|fly.io|itch.io)\//.test(r.url)?'<a target=_blank rel="noopener noreferrer" href="'+esc(r.url)+'">Inspect source ↗</a>':'';
+ let draft=x.stop.length?'Do not apply. '+x.stop.join('. '):x.prize?'Confirm the rules and deadline. Build a small working demo, test the core interaction, disclose AI tools and check the submission link.':x.state==='Review'?'Before I begin, could you confirm the funded amount, acceptance criteria, deadline and whether applicants based in Saudi Arabia can participate without an upfront payment?':'For “'+r.title+'”, I can share a small sample first, check it against your requirements, then deliver '+(r.title.includes('Python')?'the exporter, a sample input and a missing-data test.':'an editable guide and a PDF checked for Arabic layout.')+' Do you have a preferred template?';
+ $('detail').innerHTML='<div class=row>'+tag(x)+link+'</div><h2 dir=auto>'+esc(r.title)+'</h2><strong>'+pay(x)+'</strong><pre dir=auto>'+esc(r.body)+'</pre><div class=why><small>Decision evidence</small><br>'+esc(x.why.join(' · ')||'Within time and fee limits')+'<br>Skills · '+esc(skills||'None')+(r.h?'<br>Effort · '+r.h+' h':'')+(r.fee!=null?'<br>Commission · '+r.fee+'%':'')+(r.end?'<br>Close · '+new Date(r.end).toLocaleString('en-GB',{timeZone:'Asia/Riyadh'})+' Riyadh':'')+'</div><small>Next step · private draft</small><textarea aria-label="Next step" readonly>'+esc(draft)+'</textarea><div class=row><button id=yes>More like this</button><button id=no>Less like this</button></div><p id=learn></p>';
+ for(let id of ['yes','no'])$(id).onclick=()=>{votes.set(r,id==='yes');focusRow=null;render();$('learn').textContent='Ranking updated locally. Exclusions still apply.'}
+}
+for(let id of ['skills','hours','cap','filter','search'])$(id).oninput=()=>{focusRow=null;render()};
+$('entry').onsubmit=e=>{e.preventDefault();let body=$('raw').value.trim();if(!body)return;
+ const norm=s=>s.toLowerCase().replace(/\s+/g,' ').trim();
+ $('search').value='';let old=rows.find(r=>norm(r.body)===norm(body));focusRow=old||{title:body.slice(0,60),body,kind:'paste',h:+$('eff').value,fee:$('fee').value===''?null:+$('fee').value};if(!old)rows.push(focusRow);
+ $('notice').textContent=old?'Duplicate found. Showing the original.':'Checked locally. The source and amount need verification.';$('filter').selectedIndex=0;$('add').open=false;render()};
+$('plan').onclick=()=>{focusRow=null;$('filter').selectedIndex=0;render();$('list').scrollIntoView({behavior:'smooth'})};
+$('reset').onclick=()=>location.reload();
+$('scan').onclick=async()=>{
+ const direct=location.protocol==='file:';
+ $('scan').disabled=true;$('notice').textContent='Checking public GitHub issues…';
+ try{let res=await fetch(direct?'https://api.github.com/search/issues?q=is%3Aissue+is%3Apublic+is%3Aopen+no%3Aassignee+label%3Abounty&sort=updated&per_page=40':'/scan',{credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(25000)});if(!res.ok)throw Error();let data=await res.json();
+ if(direct)data={source:'Public GitHub API',at:new Date().toISOString(),rows:data.items.filter(i=>/^https:\/\/github\.com\/[\w.-]+\/[\w.-]+\/issues\/\d+$/.test(i.html_url)).map(i=>({title:i.title.slice(0,150),body:(i.body||'').slice(0,10000),url:i.html_url,kind:'lead',updated:i.updated_at}))};
+ $('search').value='';let byUrl=new Map(data.rows.map(r=>[r.url,r]));
+ rows=[...byUrl.values(),...rows.filter(r=>r.kind==='paste'||r.kind==='contest')];live=true;focusRow=null;$('filter').selectedIndex=0;$('notice').textContent=byUrl.size+' leads · '+data.source+' · '+data.at+' · Bounty labels do not establish funding.';render()
+ }catch{$('notice').textContent='Scan unavailable. Check network, API limits or connector. Existing results unchanged.'}finally{$('scan').disabled=false}};
+render()
+</script></html>
